@@ -1,0 +1,295 @@
+{
+  "metadata": {
+    "collected_date": "2026-11-20",
+    "collection_method": "Web research from public scrap price listings and news sources in Bangladesh",
+    "currency": "BDT (Bangladeshi Taka)",
+    "unit": "per kg unless noted",
+    "city_basis": "Dhaka (doorstep pickup rates; regional rates may be 10-20% lower)",
+    "note": "Seeded from market reference. Admin must review and confirm before going live."
+  },
+  "categories": [
+    {
+      "id": "newspaper",
+      "name_en": "Newspaper",
+      "name_bn": "সংবাদপত্র",
+      "icon": "📰",
+      "unit": "kg",
+      "reference_min_taka_per_kg": 25,
+      "reference_max_taka_per_kg": 40,
+      "seeded_rate_taka_per_kg": 30,
+      "confidence": "High",
+      "sources": [
+        {
+          "name": "BanglaBin.com – Scrap Price List",
+          "url": "https://banglabin.com",
+          "date": "2024-2025",
+          "notes": "Digital recycling platform operating in Dhaka with published price list"
+        },
+        {
+          "name": "Bhangari.com – Rate Chart",
+          "url": "https://bhangari.com",
+          "date": "2024-2025",
+          "notes": "Doorstep scrap collection service in Dhaka with fixed digital price list"
+        }
+      ]
+    },
+    {
+      "id": "notebooks",
+      "name_en": "Notebooks / Office Paper",
+      "name_bn": "খাতা / অফিস কাগজ",
+      "icon": "📓",
+      "unit": "kg",
+      "reference_min_taka_per_kg": 14,
+      "reference_max_taka_per_kg": 25,
+      "seeded_rate_taka_per_kg": 18,
+      "confidence": "High",
+      "sources": [
+        {
+          "name": "BanglaBin.com",
+          "url": "https://banglabin.com",
+          "date": "2024-2025",
+          "notes": "Offset/white paper ৳20-22/kg; mixed books/notebooks ৳14-18/kg"
+        },
+        {
+          "name": "TBS News – Waste Sector Report",
+          "url": "https://tbsnews.net",
+          "date": "2024",
+          "notes": "Local bhangari shop rates for notebooks/books"
+        }
+      ]
+    },
+    {
+      "id": "cardboard",
+      "name_en": "Cardboard / Carton",
+      "name_bn": "কার্ডবোর্ড / কার্টুন",
+      "icon": "📦",
+      "unit": "kg",
+      "reference_min_taka_per_kg": 8,
+      "reference_max_taka_per_kg": 15,
+      "seeded_rate_taka_per_kg": 10,
+      "confidence": "High",
+      "sources": [
+        {
+          "name": "BanglaBin.com",
+          "url": "https://banglabin.com",
+          "date": "2024-2025",
+          "notes": "Cardboard/carton boxes"
+        },
+        {
+          "name": "Bhangari.com",
+          "url": "https://bhangari.com",
+          "date": "2024-2025",
+          "notes": "Similar range confirmed"
+        }
+      ]
+    },
+    {
+      "id": "plastic_pet",
+      "name_en": "Plastic Bottles (PET)",
+      "name_bn": "প্লাস্টিক বোতল (PET)",
+      "icon": "🧴",
+      "unit": "kg",
+      "reference_min_taka_per_kg": 15,
+      "reference_max_taka_per_kg": 40,
+      "seeded_rate_taka_per_kg": 25,
+      "confidence": "Medium",
+      "sources": [
+        {
+          "name": "Bhangari.com",
+          "url": "https://bhangari.com",
+          "date": "2024-2025",
+          "notes": "PET bottles, sorted clear fetch better rates (৳25-40/kg)"
+        },
+        {
+          "name": "BanglaBin.com",
+          "url": "https://banglabin.com",
+          "date": "2024-2025",
+          "notes": "PET/soft plastic ৳15-25/kg"
+        }
+      ]
+    },
+    {
+      "id": "plastic_hard",
+      "name_en": "Hard Plastic (HDPE/PP)",
+      "name_bn": "শক্ত প্লাস্টিক",
+      "icon": "♻️",
+      "unit": "kg",
+      "reference_min_taka_per_kg": 10,
+      "reference_max_taka_per_kg": 22,
+      "seeded_rate_taka_per_kg": 15,
+      "confidence": "Medium",
+      "sources": [
+        {
+          "name": "BanglaBin.com",
+          "url": "https://banglabin.com",
+          "date": "2024-2025",
+          "notes": "Hard plastic/general plastic depending on sorting and grading"
+        },
+        {
+          "name": "ResearchGate – Bangladesh Waste Sector",
+          "url": "https://researchgate.net",
+          "date": "2024",
+          "notes": "Mixed low-grade plastic ৳10-22/kg"
+        }
+      ]
+    },
+    {
+      "id": "glass",
+      "name_en": "Glass Bottles",
+      "name_bn": "কাঁচের বোতল",
+      "icon": "🫙",
+      "unit": "kg",
+      "reference_min_taka_per_kg": 3,
+      "reference_max_taka_per_kg": 10,
+      "seeded_rate_taka_per_kg": 5,
+      "confidence": "Medium",
+      "sources": [
+        {
+          "name": "Bhangari.com",
+          "url": "https://bhangari.com",
+          "date": "2024-2025",
+          "notes": "Broken glass/cullet ~৳5/kg. Intact reusable bottles priced per piece (৳10-50+)"
+        }
+      ]
+    },
+    {
+      "id": "iron_steel",
+      "name_en": "Iron / Steel",
+      "name_bn": "লোহা / স্টিল",
+      "icon": "🔩",
+      "unit": "kg",
+      "reference_min_taka_per_kg": 30,
+      "reference_max_taka_per_kg": 55,
+      "seeded_rate_taka_per_kg": 38,
+      "confidence": "High",
+      "sources": [
+        {
+          "name": "BanglaBin.com",
+          "url": "https://banglabin.com",
+          "date": "2024-2025",
+          "notes": "Iron/MS scrap ৳30-40/kg; heavy structural can go higher"
+        },
+        {
+          "name": "Bhangari.com",
+          "url": "https://bhangari.com",
+          "date": "2024-2025",
+          "notes": "Iron/scrap iron ৳30-55/kg depending on demand"
+        }
+      ]
+    },
+    {
+      "id": "aluminium",
+      "name_en": "Aluminium",
+      "name_bn": "অ্যালুমিনিয়াম",
+      "icon": "🥫",
+      "unit": "kg",
+      "reference_min_taka_per_kg": 180,
+      "reference_max_taka_per_kg": 250,
+      "seeded_rate_taka_per_kg": 200,
+      "confidence": "High",
+      "sources": [
+        {
+          "name": "BanglaBin.com",
+          "url": "https://banglabin.com",
+          "date": "2024-2025",
+          "notes": "Aluminium utensil scrap and cast aluminium"
+        },
+        {
+          "name": "Bhangari.com",
+          "url": "https://bhangari.com",
+          "date": "2024-2025",
+          "notes": "৳180-250/kg confirmed"
+        }
+      ]
+    },
+    {
+      "id": "copper_brass",
+      "name_en": "Copper / Brass",
+      "name_bn": "তামা / পিতল",
+      "icon": "🔧",
+      "unit": "kg",
+      "reference_min_taka_per_kg": 500,
+      "reference_max_taka_per_kg": 1200,
+      "seeded_rate_taka_per_kg": 600,
+      "confidence": "Medium",
+      "sources": [
+        {
+          "name": "BanglaBin.com",
+          "url": "https://banglabin.com",
+          "date": "2024-2025",
+          "notes": "Brass ৳500-600/kg; Copper ৳650-1200/kg. Wide range due to purity."
+        },
+        {
+          "name": "Bhangari.com",
+          "url": "https://bhangari.com",
+          "date": "2024-2025",
+          "notes": "Pure copper wire/pipes at the high end"
+        }
+      ]
+    },
+    {
+      "id": "tin_sheet",
+      "name_en": "Tin / Sheet Metal",
+      "name_bn": "টিন",
+      "icon": "🏗️",
+      "unit": "kg",
+      "reference_min_taka_per_kg": 25,
+      "reference_max_taka_per_kg": 30,
+      "seeded_rate_taka_per_kg": 27,
+      "confidence": "Medium",
+      "sources": [
+        {
+          "name": "BanglaBin.com",
+          "url": "https://banglabin.com",
+          "date": "2024-2025",
+          "notes": "Tin/sheet metal scrap"
+        }
+      ]
+    }
+  ],
+  "quality_grade_multipliers": {
+    "A": { "multiplier": 1.0, "label_en": "Clean & Dry", "label_bn": "পরিষ্কার ও শুকনো" },
+    "B": { "multiplier": 0.85, "label_en": "Average", "label_bn": "মোটামুটি" },
+    "C": { "multiplier": 0.65, "label_en": "Wet / Dirty / Damaged", "label_bn": "ভেজা / নোংরা / ক্ষতিগ্রস্ত" }
+  },
+  "hazardous_categories": [
+    { "id": "batteries", "name_en": "Batteries", "name_bn": "ব্যাটারি", "icon": "🔋" },
+    { "id": "e_waste", "name_en": "Electronics / E-Waste", "name_bn": "ইলেকট্রনিক বর্জ্য", "icon": "💻" },
+    { "id": "chemicals", "name_en": "Chemical Containers", "name_bn": "রাসায়নিক পাত্র", "icon": "⚗️" },
+    { "id": "medical", "name_en": "Medical Waste", "name_bn": "চিকিৎসা বর্জ্য", "icon": "🏥" },
+    { "id": "aerosol", "name_en": "Aerosol Cans", "name_bn": "এরোসল ক্যান", "icon": "🧯" },
+    { "id": "broken_glass", "name_en": "Broken Glass (Sharp)", "name_bn": "ভাঙা কাঁচ (ধারালো)", "icon": "⚠️" }
+  ],
+  "co2e_factors": {
+    "source": "US EPA WARM Model (Waste Reduction Model)",
+    "source_url": "https://www.epa.gov/warm",
+    "unit": "MT CO2e avoided per short ton recycled (1 short ton = 907.185 kg)",
+    "year": "2024 (latest WARM version)",
+    "note": "Negative values indicate net greenhouse gas reduction (benefit) vs landfilling. Converted to kg CO2e per kg for the app.",
+    "factors_mt_per_short_ton": {
+      "newspaper": -2.78,
+      "notebooks": -2.85,
+      "cardboard": -3.11,
+      "plastic_pet": -1.04,
+      "plastic_hard": -0.76,
+      "glass": -0.29,
+      "iron_steel": -1.83,
+      "aluminium": -9.13,
+      "copper_brass": -4.70,
+      "tin_sheet": -1.83
+    },
+    "factors_kg_co2e_per_kg": {
+      "_conversion_note": "MT CO2e / short ton * (1000 kg/MT) / (907.185 kg/short ton) = kg CO2e / kg",
+      "newspaper": 3.064,
+      "notebooks": 3.141,
+      "cardboard": 3.428,
+      "plastic_pet": 1.146,
+      "plastic_hard": 0.838,
+      "glass": 0.320,
+      "iron_steel": 2.018,
+      "aluminium": 10.063,
+      "copper_brass": 5.181,
+      "tin_sheet": 2.018
+    }
+  }
+}

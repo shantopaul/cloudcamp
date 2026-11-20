@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "project": "HotZone BD",
+    "version": "1.0.0",
+    "description": "Deterministic scoring & relative price pressure forecast model for Bangladesh upazilas",
+    "economic_terms": "Real terms (inflation-adjusted, constant purchasing power)",
+    "disclaimer": "Scenario estimate from population, growth and risk signals – not a guaranteed prediction or financial advice. Consult a licensed property lawyer and land registry before making property purchase decisions."
+  },
+  "weights": {
+    "live_there": {
+      "safety_weight": 0.40,
+      "amenity_weight": 0.35,
+      "momentum_weight": 0.25
+    },
+    "invest": {
+      "momentum_weight": 0.55,
+      "acceleration_weight": 0.20,
+      "safety_weight": 0.15,
+      "amenity_weight": 0.10
+    }
+  },
+  "risk_weights": {
+    "max_hazard_dominance": 0.50,
+    "flood_weight": 0.30,
+    "earthquake_weight": 0.25,
+    "cyclone_weight": 0.25,
+    "river_erosion_weight": 0.20
+  },
+  "early_hot_zone_criteria": {
+    "max_maturity": 65.0,
+    "min_momentum": 60.0,
+    "min_acceleration": 0.0,
+    "default_max_acceptable_risk": 45.0
+  },
+  "forecast_coefficients": {
+    "baseline_annual_real_rate": 0.035,
+    "momentum_sensitivity": 0.045,
+    "acceleration_sensitivity": 0.030,
+    "maturity_drag": 0.020,
+    "risk_penalty_sensitivity": 0.040,
+    "mean_reversion_10yr": 0.15,
+    "mean_reversion_20yr": 0.35,
+    "base_spread_factor": 0.030,
+    "confidence_penalties": {
+      "High": 1.0,
+      "Medium": 1.4,
+      "Low": 2.0
+    }
+  },
+  "data_quality_thresholds": {
+    "high_confidence_error_max": 0.15,
+    "medium_confidence_error_max": 0.35
+  }
+}

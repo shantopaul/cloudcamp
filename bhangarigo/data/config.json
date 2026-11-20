@@ -1,0 +1,57 @@
+{
+  "app": {
+    "name_en": "BhangariGo",
+    "name_bn": "ভাঙারিগো",
+    "tagline_en": "Doorstep scrap collection – fair price, trusted collector, cleaner planet",
+    "tagline_bn": "দোরগোড়ায় ভাঙারি সংগ্রহ – ন্যায্য দাম, বিশ্বস্ত সংগ্রাহক, পরিচ্ছন্ন পৃথিবী"
+  },
+  "bundling": {
+    "default_min_stops": 3,
+    "default_min_kg": 50,
+    "cutoff_hours_before_slot": 12,
+    "note": "Thresholds per zone can be overridden by admin"
+  },
+  "time_slots": [
+    { "id": "morning", "label_en": "9:00 AM – 11:00 AM", "label_bn": "সকাল ৯:০০ – ১১:০০", "start": "09:00", "end": "11:00" },
+    { "id": "midday", "label_en": "11:00 AM – 1:00 PM", "label_bn": "সকাল ১১:০০ – দুপুর ১:০০", "start": "11:00", "end": "13:00" },
+    { "id": "afternoon", "label_en": "3:00 PM – 5:00 PM", "label_bn": "বিকাল ৩:০০ – ৫:০০", "start": "15:00", "end": "17:00" }
+  ],
+  "vehicles": [
+    {
+      "id": "rickshaw_van",
+      "name_en": "Rickshaw Van",
+      "name_bn": "রিকশা ভ্যান",
+      "capacity_kg": 150,
+      "max_stops": 8,
+      "icon": "🛺",
+      "note": "DEMO DATA – placeholder capacity, admin must set actual values"
+    },
+    {
+      "id": "small_pickup",
+      "name_en": "Small Pickup",
+      "name_bn": "ছোট পিকআপ",
+      "capacity_kg": 500,
+      "max_stops": 15,
+      "icon": "🚛",
+      "note": "DEMO DATA – placeholder capacity"
+    },
+    {
+      "id": "covered_van",
+      "name_en": "Covered Van",
+      "name_bn": "কাভার্ড ভ্যান",
+      "capacity_kg": 1500,
+      "max_stops": 25,
+      "icon": "🚚",
+      "note": "DEMO DATA – placeholder capacity"
+    }
+  ],
+  "price_change_warning_threshold_pct": 30,
+  "rate_lock_on_confirm": true,
+  "photo_retention_days": 30,
+  "size_bands": {
+    "small_bag": { "label_en": "One small bag (~2 kg)", "label_bn": "একটি ছোট ব্যাগ (~২ কেজি)", "est_kg": 2 },
+    "half_sack": { "label_en": "Half sack (~5 kg)", "label_bn": "আধা বস্তা (~৫ কেজি)", "est_kg": 5 },
+    "one_sack": { "label_en": "One sack (~10 kg)", "label_bn": "এক বস্তা (~১০ কেজি)", "est_kg": 10 },
+    "more": { "label_en": "More than one sack (~20+ kg)", "label_bn": "এক বস্তার বেশি (~২০+ কেজি)", "est_kg": 20 }
+  }
+}

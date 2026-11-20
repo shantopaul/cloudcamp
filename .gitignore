@@ -1,0 +1,23 @@
+# Dependencies & builds
+node_modules/
+.next/
+dist/
+build/
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Python & raw downloadable datasets
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+pipeline/raw/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

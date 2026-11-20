@@ -1,0 +1,377 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─── USERS & AUTH ───────────────────────────────────────────
+
+model User {
+  id          String   @id @default(cuid())
+  phone       String   @unique
+  name        String
+  role        Role     @default(HOUSEHOLD)
+  lang        String   @default("bn")
+  avatarUrl   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Household relations
+  addresses       Address[]
+  pickupRequests  PickupRequest[]
+  ratings         Rating[]        @relation("RaterRelation")
+  notifications   Notification[]
+
+  // Collector relations
+  collector       Collector?
+
+  // Building group
+  buildingMemberships BuildingMember[]
+}
+
+enum Role {
+  HOUSEHOLD
+  COLLECTOR
+  ADMIN
+}
+
+model Address {
+  id        String  @id @default(cuid())
+  userId    String
+  user      User    @relation(fields: [userId], references: [id])
+  label     String  @default("Home")
+  address   String
+  lat       Float
+  lng       Float
+  zoneId    String?
+  zone      Zone?   @relation(fields: [zoneId], references: [id])
+  isDefault Boolean @default(false)
+  createdAt DateTime @default(now())
+}
+
+// ─── ZONES ──────────────────────────────────────────────────
+
+model Zone {
+  id              String   @id @default(cuid())
+  nameEn          String
+  nameBn          String
+  minStops        Int      @default(3)
+  minKg           Float    @default(50)
+  lat             Float?
+  lng             Float?
+  radius          Float?   // km
+  createdAt       DateTime @default(now())
+  addresses       Address[]
+  dispatches      Dispatch[]
+}
+
+// ─── COLLECTORS ─────────────────────────────────────────────
+
+model Collector {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id])
+  companyIdNumber String   @unique
+  uniformCode     String?  @unique
+  uniformColor    String   @default("emerald") // emerald | teal | amber
+  uniformIssued   Boolean  @default(true)
+  photoUrl        String?
+  verified        Boolean  @default(false)
+  active          Boolean  @default(true)
+  ratingAvg       Float    @default(0)
+  ratingCount     Int      @default(0)
+  totalPickups    Int      @default(0)
+  vehicleId       String?
+  vehicle         Vehicle? @relation(fields: [vehicleId], references: [id])
+  createdAt       DateTime @default(now())
+
+  // Relations
+  assignments     PickupRequest[] @relation("CollectorAssignment")
+  ratings         Rating[]        @relation("CollectorRating")
+  dispatches      Dispatch[]
+}
+
+// ─── VEHICLES ───────────────────────────────────────────────
+
+model Vehicle {
+  id          String   @id @default(cuid())
+  typeId      String
+  plateNumber String?
+  capacityKg  Float
+  maxStops    Int
+  nameEn      String
+  nameBn      String
+  icon        String   @default("🚛")
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  collectors  Collector[]
+  dispatches  Dispatch[]
+}
+
+// ─── SCRAP CATEGORIES & PRICING ─────────────────────────────
+
+model ScrapCategory {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  nameEn          String
+  nameBn          String
+  icon            String
+  unit            String   @default("kg")
+  isHazardous     Boolean  @default(false)
+  active          Boolean  @default(true)
+  sortOrder       Int      @default(0)
+  referenceMinRate Float?
+  referenceMaxRate Float?
+  co2ePerKg       Float?   // kg CO2e avoided per kg recycled
+  createdAt       DateTime @default(now())
+
+  rateVersionItems RateVersionItem[]
+  pickupItems      PickupItem[]
+}
+
+model RateVersion {
+  id            String   @id @default(cuid())
+  version       Int
+  status        RateStatus @default(DRAFT)
+  createdBy     String
+  createdAt     DateTime @default(now())
+  publishedAt   DateTime?
+  reason        String?
+  
+  items         RateVersionItem[]
+  pickupRequests PickupRequest[] @relation("LockedRateVersion")
+}
+
+enum RateStatus {
+  DRAFT
+  REVIEW
+  PUBLISHED
+  ROLLED_BACK
+}
+
+model RateVersionItem {
+  id              String   @id @default(cuid())
+  rateVersionId   String
+  rateVersion     RateVersion @relation(fields: [rateVersionId], references: [id])
+  categoryId      String
+  category        ScrapCategory @relation(fields: [categoryId], references: [id])
+  gradeA          Float    // taka per kg, grade A
+  gradeB          Float    // taka per kg, grade B
+  gradeC          Float    // taka per kg, grade C
+
+  @@unique([rateVersionId, categoryId])
+}
+
+model RateAuditLog {
+  id              String   @id @default(cuid())
+  rateVersionId   String
+  categorySlug    String
+  grade           String
+  oldValue        Float?
+  newValue        Float
+  changedBy       String
+  reason          String?
+  createdAt       DateTime @default(now())
+}
+
+// ─── PICKUP REQUESTS & ITEMS ────────────────────────────────
+
+model PickupRequest {
+  id              String        @id @default(cuid())
+  userId          String
+  user            User          @relation(fields: [userId], references: [id])
+  status          PickupStatus  @default(REQUESTED)
+  addressText     String
+  lat             Float
+  lng             Float
+  zoneId          String?
+  slotDate        DateTime
+  slotId          String        // morning, midday, afternoon
+  estimatedKg     Float         @default(0)
+  estimatedAmount Float?        // taka range midpoint
+  finalAmount     Float?        // taka after weighing
+  
+  // Rate locking
+  rateVersionId   String?
+  rateVersion     RateVersion?  @relation("LockedRateVersion", fields: [rateVersionId], references: [id])
+  
+  // Collector assignment
+  collectorId     String?
+  collector       Collector?    @relation("CollectorAssignment", fields: [collectorId], references: [id])
+  dispatchId      String?
+  dispatch        Dispatch?     @relation(fields: [dispatchId], references: [id])
+  
+  // Trust
+  verificationCode String?
+  codeVerified    Boolean       @default(false)
+  
+  // Building group
+  buildingGroupId String?
+  buildingGroup   BuildingGroup? @relation(fields: [buildingGroupId], references: [id])
+  
+  // Timestamps
+  confirmedAt     DateTime?
+  collectedAt     DateTime?
+  paidAt          DateTime?
+  cancelledAt     DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  items           PickupItem[]
+  photos          PickupPhoto[]
+  ratings         Rating[]
+  notifications   Notification[]
+}
+
+enum PickupStatus {
+  REQUESTED
+  WAITING_NEIGHBORS
+  CONFIRMED
+  COLLECTOR_EN_ROUTE
+  COLLECTED
+  PAID
+  CANCELLED
+}
+
+model PickupItem {
+  id              String   @id @default(cuid())
+  pickupRequestId String
+  pickupRequest   PickupRequest @relation(fields: [pickupRequestId], references: [id])
+  categoryId      String
+  category        ScrapCategory @relation(fields: [categoryId], references: [id])
+  qualityGrade    String   @default("B") // A, B, or C
+  sizeBand        String?  // small_bag, half_sack, one_sack, more
+  estimatedKg     Float
+  finalKg         Float?   // from collector's scale
+  estimatedRate   Float?   // locked rate at time of booking
+  finalRate       Float?   // actual rate used
+  finalAmount     Float?   // finalKg * finalRate
+  isDonation      Boolean  @default(false) // for sell/donate toggle
+  donationUsable  Boolean? // collector check
+  donationRejectReason String?
+  rejectedByCollector Boolean @default(false)
+  rejectReason    String?
+  aiDetected      Boolean  @default(false) // was this detected by AI
+  aiConfidence    Float?
+  createdAt       DateTime @default(now())
+}
+
+model PickupPhoto {
+  id              String   @id @default(cuid())
+  pickupRequestId String
+  pickupRequest   PickupRequest @relation(fields: [pickupRequestId], references: [id])
+  url             String
+  aiClassification String? // JSON: detected categories, grades, hazards
+  createdAt       DateTime @default(now())
+}
+
+// ─── DISPATCH & ROUTING ─────────────────────────────────────
+
+model Dispatch {
+  id          String   @id @default(cuid())
+  zoneId      String
+  zone        Zone     @relation(fields: [zoneId], references: [id])
+  slotDate    DateTime
+  slotId      String
+  vehicleId   String?
+  vehicle     Vehicle? @relation(fields: [vehicleId], references: [id])
+  collectorId String?
+  collector   Collector? @relation(fields: [collectorId], references: [id])
+  totalEstKg  Float    @default(0)
+  totalStops  Int      @default(0)
+  routeJson   String?  // JSON: ordered stops with coords and distances
+  status      DispatchStatus @default(PLANNED)
+  vehicleReason String? // "12 stops, ~260 kg -> small pickup"
+  createdAt   DateTime @default(now())
+
+  pickupRequests PickupRequest[]
+}
+
+enum DispatchStatus {
+  PLANNED
+  DISPATCHED
+  IN_PROGRESS
+  COMPLETED
+}
+
+// ─── BUILDING GROUPS ────────────────────────────────────────
+
+model BuildingGroup {
+  id              String   @id @default(cuid())
+  nameEn          String
+  nameBn          String
+  joinCode        String   @unique
+  flatsCount      Int      @default(0)
+  monthlyPickupDay Int?    // day of month (1-28)
+  lat             Float?
+  lng             Float?
+  address         String?
+  createdAt       DateTime @default(now())
+
+  members         BuildingMember[]
+  pickupRequests  PickupRequest[]
+}
+
+model BuildingMember {
+  id              String   @id @default(cuid())
+  buildingGroupId String
+  buildingGroup   BuildingGroup @relation(fields: [buildingGroupId], references: [id])
+  userId          String
+  user            User @relation(fields: [userId], references: [id])
+  flatNumber      String?
+  isCoordinator   Boolean @default(false)
+  createdAt       DateTime @default(now())
+
+  @@unique([buildingGroupId, userId])
+}
+
+// ─── RATINGS ────────────────────────────────────────────────
+
+model Rating {
+  id              String   @id @default(cuid())
+  pickupRequestId String
+  pickupRequest   PickupRequest @relation(fields: [pickupRequestId], references: [id])
+  raterId         String
+  rater           User     @relation("RaterRelation", fields: [raterId], references: [id])
+  collectorId     String
+  collector       Collector @relation("CollectorRating", fields: [collectorId], references: [id])
+  score           Int      // 1-5
+  comment         String?
+  issue           String?  // report type
+  createdAt       DateTime @default(now())
+}
+
+// ─── NOTIFICATIONS ──────────────────────────────────────────
+
+model Notification {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  pickupRequestId String?
+  pickupRequest   PickupRequest? @relation(fields: [pickupRequestId], references: [id])
+  type            String
+  titleEn         String
+  titleBn         String
+  bodyEn          String?
+  bodyBn          String?
+  read            Boolean  @default(false)
+  createdAt       DateTime @default(now())
+}
+
+// ─── IMPACT TRACKING ────────────────────────────────────────
+
+model ImpactSummary {
+  id              String   @id @default(cuid())
+  date            DateTime @unique
+  totalKg         Float    @default(0)
+  totalPickups    Int      @default(0)
+  totalHouseholds Int      @default(0)
+  totalDonatedKg  Float    @default(0)
+  co2eSavedKg     Float    @default(0)
+  categoryBreakdown String? // JSON
+  createdAt       DateTime @default(now())
+}
