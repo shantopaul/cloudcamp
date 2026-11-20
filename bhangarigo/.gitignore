@@ -37,6 +37,10 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local sqlite leftovers
+*.db
+*.db-journal
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
