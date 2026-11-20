@@ -10,13 +10,6 @@ build/
 .env.*.local
 !.env.example
 
-# Python & raw downloadable datasets
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-pipeline/raw/
-
 # Logs & OS files
 *.log
 .DS_Store

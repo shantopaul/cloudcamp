@@ -1,131 +1,158 @@
-# HotZone BD – Early-Growth & Disaster-Risk Advisor for Middle-Class Property Buyers in Bangladesh
+# BhangariGo (ভাঙারিগো) – Doorstep Scrap Collection Platform for Bangladesh
 
-> **Hackathon Track**: FinSphere AI → **WealthPilot** (AI & Data Advisory for Everyday Savers)  
-> **Coverage**: 100% of Bangladesh at Upazila Level (507 Upazilas, 64 Districts, 8 Divisions)  
-> **Interface**: Bilingual (বাংলা Default / English Toggle), Mobile-First, 100% Static Web Architecture  
-
----
-
-## 1. Overview & Problem Statement
-For millions of middle-class Bangladeshis, buying a plot of land, a flat, or building a home represents the single largest financial commitment of their lifetime—often consuming decades of hard-earned savings.
-
-However, buyers face two catastrophic blindspots:
-1. **Entering Too Late**: Buying in mature, saturated metropolitan cores (like Dhanmondi, Gulshan, or Mirpur) where land prices have already peaked and growth is minimal.
-2. **Environmental Blindness**: Buying cheap land in speculative peri-urban or riverine frontiers without realizing the plot is subject to severe **monsoon flood inundation**, active **riverbank erosion** (along the Padma, Jamuna, or Meghna), high **seismic ground acceleration (BNBC Zone 4)**, or coastal **cyclone storm surges**.
-
-**HotZone BD** solves this problem by fusing ground-truth census data, high-resolution gridded population projections, and official national disaster hazard databases into an accessible, bilingual advisory platform.
+> **Hackathon Track**: ClimateSphere AI → **Circular Future** (Circular-Economy & Recycling Optimization)  
+> **Interface**: Bilingual (বাংলা / English Toggle), Mobile-First & Desktop Optimized, Full-Stack Next.js 16 + Tailwind CSS v4 + Prisma + SQLite  
+> **Core Mission**: Connect urban households with verified, brand-uniformed field collectors ("feriwalas") at fair published rates with digital scale weighing and transparent US EPA WARM carbon accounting.
 
 ---
 
-## 2. Core Ethical Principles (Data Integrity & Honesty)
-1. **Zero Price Fabrication**: Because Bangladesh has no open, authenticated land-transaction price registry, we **never show fabricated per-katha or per-sqft currency numbers**.
-2. **Scenario Forecast Bands**: We project expected **relative price pressure percent change** (Low / Base / High) over **3, 5, 10, and 20-year horizons**, expressed in **inflation-adjusted real terms** (constant purchasing power).
-3. **Transparent Uncertainty**: Every forecast displays a confidence label (**High / Medium / Low**) driven by validation error against the **BBS 2022 Census**.
-4. **No Site Scraping**: We do not scrape property listing portals (avoiding Terms-of-Service and data manipulation risks).
-5. **No AI Hallucinations**: All explanations and factor contributions are generated deterministically from underlying numerical features—never free-form ungrounded LLM text.
-6. **Prominent Legal & Financial Disclaimers**: Every forecast is explicitly labeled: *"Scenario estimate from population, growth and risk signals – not a guaranteed prediction or financial advice."*
+## 1. The Problems Being Solved
+
+1. **For Field Collectors (Feriwalas)**:
+   - Traditional scrap collectors wander streets aimlessly for hours shouting "ভাঙারি নেবেন", not knowing which homes have scrap.
+   - Gated residential areas and modern apartment buildings often bar unknown collectors from entering.
+   - Unpredictable volumes waste fuel, physical labor, and vehicle capacity.
+
+2. **For Urban Households**:
+   - Households have no trusted benchmark for scrap prices and fear being cheated by uncalibrated manual scales.
+   - People often mix high-value paper with broken glass or dirty plastics, ruining recyclability.
+   - Busy working families are rarely home during random street-hawker rounds.
+
+3. **For Recycling Companies**:
+   - Lack of route density causes inefficient dispatches and excessive transport emissions.
+   - No structured digital paper trail exists for secondary market pricing and municipal compliance.
 
 ---
 
-## 3. Architecture & Data Sources
+## 2. Core Ethical Principles (Absolute Rules)
 
-```
-hotzone-bd/
+1. **Zero Price/Weight Fabrication by AI**:
+   - The Gemini AI vision classifier inspects **Category, Condition (Quality Grade A/B/C), Mixing Mistakes, and Hazards ONLY**.
+   - The AI response schema contains **NO price and NO weight fields**. Any price-like or weight-like output is strictly discarded.
+2. **Deterministic Admin-Managed Rates**:
+   - Prices come **ONLY** from the company admin's published rate table (`Tk/kg` by category and grade).
+   - Field collectors **CAN NEVER** edit prices.
+3. **Weight Exclusively from Digital Scales**:
+   - The household's bag selection or kg entry is treated as an **ESTIMATE** to show an estimated price range (min–max).
+   - Final payment is calculated **exclusively from the collector's digital-scale reading at the door**.
+4. **Brand-Colored Uniform & Unique Code Verification**:
+   - Every collector is issued a brand-colored reflective uniform (`Brand Emerald Green`, `Fleet Teal Reflective`, or `High-Vis Safety Amber`) printed with a unique uniform code (e.g., `BG-UNI-001`) and verifiable public QR code (`/verify/BG-UNI-001`) so households and apartment security guards can visually verify identity before opening the door.
+5. **Neighbor Bundling to Prevent Empty Trips**:
+   - Dispatches trigger only when neighboring households reach a collective threshold (e.g., 3 stops or 50 kg).
+6. **Rate Versioning & Immutability**:
+   - Every published rate set receives an immutable version number (e.g., Version 1).
+   - Confirmed bookings lock the published rate version so price fluctuations never retroactively affect customers.
+7. **Transparent Carbon Accounting**:
+   - Avoided greenhouse gas emissions are calculated using published **US EPA WARM (Waste Reduction Model)** factors and explicitly labeled as **approximate estimates**.
+
+---
+
+## 3. Repository Structure
+
+```text
+bhangarigo/
 ├── data/
-│   ├── assumptions.json       # Deterministic weights, coefficients & thresholds
-│   ├── metrics.json           # Precomputed metrics, sparklines, forecasts (507 upazilas)
-│   └── upazilas.geojson       # Simplified vector boundaries (< 2.3 MB)
+│   ├── config.json            # Vehicle capacities, bundling thresholds, size bands
+│   └── price_sources.json     # 10 categories, researched Dhaka price ranges, EPA WARM factors
 ├── docs/
-│   ├── DATA_SOURCES.md        # Authoritative provenance, licenses, resolution, limits
-│   └── DATA_QUALITY.md        # Division-level BBS Census 2022 cross-validation
-├── pipeline/
-│   ├── raw/                   # Downloaded raw GeoTIFFs, shapefiles, census CSVs
-│   ├── download_raw_data.py   # Automated data downloader & extractor
-│   ├── scoring_model.py       # Pure mathematical scoring & forecast functions
-│   ├── test_scoring.py        # Monotonicity & boundary unit tests
-│   └── process_pipeline.py    # Offline zonal statistics & GeoJSON generator
-└── web/
-    ├── src/
-    │   ├── components/        # Navbar, UpazilaCard, MapView, CompareView, Checklist, etc.
-    │   ├── translations.ts    # Comprehensive Bengali & English localization
-    │   ├── types.ts           # TypeScript interfaces & types
-    │   └── utils.ts           # Colorblind palettes, formatting, Bengali numerals
-    └── dist/                  # Static production build (deployable anywhere)
+│   ├── ASSUMPTIONS.md         # Multipliers, vehicle sizing logic, thresholds, EPA citations
+│   ├── PRICE_SOURCES.md       # Provenance, dates, confidence levels, URLs (BanglaBin, Bhangari.com)
+│   └── PRICE_GAPS.md          # Gaps, single-source categories, and admin guidelines
+├── prisma/
+│   ├── schema.prisma          # SQLite schema (Users, Collectors + Uniforms, Rates, Pickups, Dispatches, Buildings)
+│   └── seed.ts                # Realistic seed script (10 scrap categories, 6 hazards, demo bookings)
+├── src/
+│   ├── app/
+│   │   ├── household/         # Multi-step booking, neighbor bundling, building groups, receipts
+│   │   ├── collector/         # Route map, doorstep weighing with OTP, day summary, Brand Uniform & ID Card
+│   │   ├── admin/             # Rate table governance, fleet sizing, dispatches, collector uniform assignment
+│   │   ├── verify/[id]/       # Public QR & Brand Uniform verification page
+│   │   ├── about/             # Methodology, price research sources, disclosures
+│   │   ├── api/               # 19 type-safe Next.js API endpoints
+│   │   ├── layout.tsx         # Bilingual Noto Sans Bengali font, Dark/Light mode, global Footer
+│   │   └── page.tsx           # Landing page with live rates and circular impact counter
+│   ├── components/            # Navbar, Footer, UniformBadgePreview, MapComponent, ReceiptView, ImpactCounter
+│   ├── hooks/                 # useTranslation hook
+│   └── lib/                   # Pricing math, routing (2-opt), vehicle sizing, bundling, uniform presets
+└── __tests__/                 # Vitest unit test suite (25 tests covering all core modules)
 ```
-
-### Verified Authoritative Data Sources
-| Signal | Dataset Source | Year / Coverage | Spatial Resolution |
-| :--- | :--- | :--- | :--- |
-| **Boundaries** | UN OCHA / BBS COD-AB Bangladesh | 2022–2023 | 507 Upazilas / Thanas |
-| **Census Baseline** | BBS Population & Housing Census | 2011 & 2022 | Upazila Counts & Ratios |
-| **Gridded Growth** | WorldPop Constrained (R2025A) | 2015–2030 (Annual) | 1 km (30 arc-sec) & 100 m |
-| **Flood Hazard** | SPARRSO & BARC National Hazard Risk | Multi-year RS | 4,440 Polygons, 9 Classes |
-| **Earthquake** | Bangladesh National Building Code (BNBC) | 2020 Standard | 4 Seismic Zones (0.12g–0.36g) |
-| **River Erosion** | BBS Multi-Year Survey & SPARRSO | 2008–2011, RS | Padma, Jamuna, Meghna Channels |
-| **Cyclone & Surge**| HeiGIT & HOT Risk Assessment Indicators | 2021–2023 | Coastal Exposure (Cat 1–3) |
-| **Civic Amenities** | BBS District Statistics & OpenStreetMap | 2011–2022 | Growth Centres, Hat-Bazars |
 
 ---
 
-## 4. Scoring & Forecast Mathematical Model
+## 4. Researched Market Scrap Rates (Dhaka Basis, 2024–2025)
 
-### A. Combined Disaster Risk Score ($0 - 100$)
-$$Risk_{combined} = 0.50 \cdot \max(F, EQ, C, E) + 0.50 \cdot (0.30 F + 0.25 EQ + 0.25 C + 0.20 E)$$
-*The 50% max-hazard dominance term guarantees that catastrophic single-hazard exposure (such as 90% river erosion or severe flood) cannot be masked by low vulnerability in other hazards.*
+| Category | Bangla | Market Reference Range | Company Seeded Rate | Confidence | Verified Sources |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **Newspaper** | সংবাদপত্র | ৳২৫ – ৳৪০ / কেজি | ৳৩০ / কেজি | High | BanglaBin, Bhangari.com |
+| **Notebooks / Paper** | খাতা / অফিস কাগজ | ৳১৪ – ৳২৫ / কেজি | ৳১৮ / কেজি | High | BanglaBin, TBS News |
+| **Cardboard / Carton** | কার্ডবোর্ড / কার্টুন | ৳৮ – ৳১৫ / কেজি | ৳১০ / কেজি | High | BanglaBin, Bhangari.com |
+| **PET Plastic Bottles** | প্লাস্টিক বোতল (PET) | ৳১৫ – ৳৪০ / কেজি | ৳২৫ / কেজি | Medium | Bhangari.com, BanglaBin |
+| **Hard Plastic (HDPE)** | শক্ত প্লাস্টিক | ৳১০ – ৳২২ / কেজি | ৳১৫ / কেজি | Medium | BanglaBin, ResearchGate |
+| **Glass Bottles** | কাঁচের বোতল (Cullet) | ৳৩ – ৳১০ / কেজি | ৳৫ / কেজি | Medium | Bhangari.com |
+| **Iron / Steel** | লোহা / স্টিল | ৳৩০ – ৳৫৫ / কেজি | ৳৩৮ / কেজি | High | BanglaBin, Bhangari.com |
+| **Aluminium** | অ্যালুমিনিয়াম | ৳১৮০ – ৳২৫০ / কেজি | ৳২০০ / কেজি | High | BanglaBin, Bhangari.com |
+| **Copper / Brass** | তামা / পিতল | ৳৫০০ – ৳১২০০ / কেজি | ৳৬০০ / কেজি | Medium | BanglaBin, Bhangari.com |
+| **Tin / Sheet Metal** | টিন | ৳২৫ – ৳৩০ / কেজি | ৳২৭ / কেজি | Medium | BanglaBin |
 
-### B. Growth Momentum Score ($0 - 100$)
-$$Momentum = \text{clamp}\left( \text{PercentileRank}(CAGR_{10yr}) + 300 \cdot \text{Accel} - 0.20 \cdot \max(0, \text{Maturity} - 50), 0, 100 \right)$$
-*Where $\text{Accel} = CAGR_{2020-2025} - CAGR_{2015-2020}$.*
-
-### C. Goal Match Score ($0 - 100$)
-- **Live There (বাসস্থান)**:
-  $$Match_{Live} = 0.40 \cdot (100 - Risk) + 0.35 \cdot \text{Amenities} + 0.25 \cdot Momentum$$
-- **Invest (বিনিয়োগ)**:
-  $$Match_{Invest} = 0.55 \cdot Momentum + 0.20 \cdot \text{Accel}_{norm} + 0.15 \cdot (100 - Risk) + 0.10 \cdot \text{Amenities}$$
-
-### D. Relative Price Pressure Forecast (Real Terms)
-$$r_{base} = r_0 + k_{mom} \left(\frac{Momentum - 50}{50}\right) + k_{acc} \cdot \text{Accel} - k_{mat} \left(\frac{\text{Maturity} - 50}{50}\right) - k_{risk} \left(\frac{\max(0, Risk - 25)}{50}\right)$$
-- **Cumulative $T$-Year Forecast**: $(1 + r_{eff})^T - 1$, with mean-reversion shrinkage applied at $T=10$ (15%) and $T=20$ (35%).
-- **Uncertainty Band Spread**: $\text{Spread}(T) = \text{SpreadFactor} \cdot \sqrt{T} \cdot \text{ConfidencePenalty}$
-  - High Confidence: $1.0\times$
-  - Medium Confidence: $1.4\times$
-  - Low Confidence: $2.0\times$
+### Quality Grade Multipliers
+- **Grade A (পরিষ্কার ও শুকনো)**: `1.00×` base rate
+- **Grade B (মোটামুটি)**: `0.85×` base rate
+- **Grade C (ভেজা / নোংরা / ক্ষতিগ্রস্ত)**: `0.65×` base rate
 
 ---
 
-## 5. How to Run & Verify
+## 5. How to Run Locally
 
-### Step 1: Run the Unit Tests
-Validates mathematical integrity, boundary clamps, and monotonic behavior:
-```bash
-python -m unittest pipeline/test_scoring.py
-```
-*(All 8 tests verify: more risk → lower base; more acceleration → higher base; lower confidence → wider uncertainty band).*
+### Prerequisites
+- Node.js 18+
+- npm / npx
 
-### Step 2: (Optional) Re-Run Data Pipeline
-To refresh the raw datasets and recompute all zonal statistics:
+### Setup & Run
 ```bash
-python pipeline/download_raw_data.py
-python pipeline/process_pipeline.py
-```
+# 1. Navigate to the BhangariGo app directory
+cd bhangarigo
 
-### Step 3: Run Frontend Locally
-```bash
-cd web
-npm install
+# 2. Install dependencies
+npm install --legacy-peer-deps
+
+# 3. Copy environment template (optional: add GEMINI_API_KEY, otherwise fallback classifier runs)
+cp .env.example .env
+
+# 4. Generate Prisma client, push SQLite schema, and seed demo data
+npx prisma generate
+npx prisma db push
+npx tsx prisma/seed.ts
+
+# 5. Run unit tests (25 tests)
+npx vitest run
+
+# 6. Start development server
 npm run dev
 ```
-Open `http://localhost:5173` in your browser.
 
-To produce an optimized production build:
-```bash
-npm run build
-```
+Open **`http://localhost:3000`** in your browser.
 
 ---
 
-## 6. Key Demo Video Talking Points (Known Limitations to Mention)
-When recording the hackathon demo video, mention these points to highlight your technical honesty and domain depth:
-1. **Why No Land Prices**: Explain that Bangladesh lacks an open land-sale price registry and declared deed prices are distorted by tax rates. Point out HotZone BD's transparent, inflation-adjusted relative price pressure scenarios.
-2. **Macro vs Micro Soil Tests**: The map reliably flags regional flood and BNBC earthquake zones, but recommend that buyers perform site-specific borehole tests on sand-filled marshland.
-3. **Recent Boundary Splits**: Mention that newly formed upazilas (e.g., Karnaphuli in Chattogram, Lalmai in Cumilla) are flagged with Medium/Low confidence bands to widen their scenario uncertainty.
+## 6. Pre-Configured Demo Accounts
+
+Use the **Role Switcher** pill in the top navbar (or inside the mobile menu), or log in with Demo OTP `1234`:
+
+| Role | Name | Phone Number | Uniform & ID | Description |
+| :--- | :--- | :---: | :---: | :--- |
+| **Household** | Sadia Begum (সাদিয়া বেগম) | `01911000001` | — | Books pickups, views estimated ranges, invites neighbors |
+| **Collector** | Karim Mia (করিম মিয়া) | `01711000001` | `BG-COL-001` / `BG-UNI-001` (Emerald Green) | Official collector, enters digital scale weights with OTP |
+| **Admin** | Anisur Rahman (অ্যাডমিন) | `01800000000` | — | Controls rate tables, fleet dispatch, uniform assignment, audit log |
+
+---
+
+## 7. Interactive 7-Step Guided Demo Tour
+
+Click **Demo Tour** in the top navbar to walk through:
+1. **Admin Price Management (`/admin/prices`)** — Market reference ranges, draft/publish >30% safety checks, 1-click audit rollback.
+2. **Household Scrap Photo Inspection (`/household/new-pickup`)** — Gemini AI classification for categories, quality grades, and hazards.
+3. **Neighbor Bundling & Apartment Groups (`/household/invite`, `/household/building`)** — Collective zone thresholds & shareable QR.
+4. **Dynamic Vehicle Sizing & 2-Opt Routing (`/admin/dispatch`)** — Automated fleet sizing & OpenStreetMap dispatch route.
+5. **Brand-Colored Uniform & Doorstep Verification (`/collector/id-card`, `/verify/BG-UNI-001`)** — Visual dress color + unique code + QR badge check.
+6. **Doorstep Digital Scale Weighing (`/collector/stop/[id]`)** — 6-digit OTP verification, digital scale entry, immutable rate payout.
+7. **Digital Receipt & Carbon Impact (`/household/bookings/[id]`, `/`)** — Locked rate receipt & US EPA WARM avoided CO₂e accounting.
