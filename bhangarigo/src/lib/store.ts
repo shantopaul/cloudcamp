@@ -23,13 +23,13 @@ export const useAppStore = create<AppState>()(
       lang: 'en',
       role: 'HOUSEHOLD',
       userId: 'demo-household-id',
-      darkMode: false,
+      darkMode: true,
       setLang: (lang) => set({ lang }),
       setRole: (role) => set({ role }),
       setUserId: (id) => set({ userId: id }),
       toggleDarkMode: () => set((s) => ({ darkMode: !s.darkMode })),
       setDarkMode: (dark) => set({ darkMode: dark }),
     }),
-    { name: 'bhangarigo-store-v2' }
+    { name: 'bhangarigo-store-v3' }
   )
 );
