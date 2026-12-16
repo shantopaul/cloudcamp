@@ -1,4 +1,4 @@
-// BhangariGo - Neighbor Bundling & Collective Threshold Logic
+// Bhangari - Neighbor Bundling & Collective Threshold Logic
 
 export interface BundlingStatus {
   met: boolean;

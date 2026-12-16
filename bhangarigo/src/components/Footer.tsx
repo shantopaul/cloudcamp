@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { useTranslation } from "@/hooks/useTranslation";
-import { useAppStore } from "@/lib/store";
 import {
   Recycle,
   ShieldCheck,
@@ -19,14 +18,6 @@ import {
 
 export default function Footer() {
   const { lang } = useTranslation();
-  const { setRole, setUserId } = useAppStore();
-
-  const activateRole = (role: "HOUSEHOLD" | "COLLECTOR" | "ADMIN") => {
-    setRole(role);
-    if (role === "ADMIN") setUserId("demo-admin-id");
-    else if (role === "COLLECTOR") setUserId("demo-collector-id");
-    else setUserId("demo-household-id");
-  };
 
   return (
     <footer className="relative mt-auto border-t border-slate-200 dark:border-slate-800/90 bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-400 print:hidden">
@@ -45,10 +36,7 @@ export default function Footer() {
               <div>
                 <div className="flex items-center space-x-1.5">
                   <span className="font-extrabold text-xl text-slate-900 dark:text-white tracking-tight">
-                    {lang === "bn" ? "ভাঙারি" : "Bhangari"}
-                    <span className="text-emerald-600 dark:text-emerald-400">
-                      {lang === "bn" ? "গো" : "Go"}
-                    </span>
+                    <span className="text-emerald-600 dark:text-emerald-400">{lang === "bn" ? "ভাঙারি" : "Bhangari"}</span>
                   </span>
                   <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950/90 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
                     Circular AI
@@ -94,7 +82,6 @@ export default function Footer() {
               <li>
                 <Link
                   href="/household/new-pickup"
-                  onClick={() => activateRole("HOUSEHOLD")}
                   className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                 >
                   {lang === "bn" ? "ফ্রি পিকআপ বুকিং" : "Book Free Pickup"}
@@ -103,7 +90,6 @@ export default function Footer() {
               <li>
                 <Link
                   href="/household/bookings"
-                  onClick={() => activateRole("HOUSEHOLD")}
                   className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                 >
                   {lang === "bn" ? "আমার বুকিং ও রসিদ" : "Bookings & Receipts"}
@@ -112,7 +98,6 @@ export default function Footer() {
               <li>
                 <Link
                   href="/household/invite"
-                  onClick={() => activateRole("HOUSEHOLD")}
                   className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                 >
                   {lang === "bn" ? "প্রতিবেশী বান্ডিল" : "Neighbor Bundling"}
@@ -121,7 +106,6 @@ export default function Footer() {
               <li>
                 <Link
                   href="/household/building"
-                  onClick={() => activateRole("HOUSEHOLD")}
                   className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                 >
                   {lang === "bn" ? "অ্যাপার্টমেন্ট গ্রুপ" : "Building Groups"}
@@ -139,7 +123,6 @@ export default function Footer() {
               <li>
                 <Link
                   href="/collector"
-                  onClick={() => activateRole("COLLECTOR")}
                   className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                 >
                   {lang === "bn" ? "মাঠকর্মী রুট প্যানেল" : "Collector Route Panel"}
@@ -148,7 +131,6 @@ export default function Footer() {
               <li>
                 <Link
                   href="/collector/id-card"
-                  onClick={() => activateRole("COLLECTOR")}
                   className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                 >
                   {lang === "bn" ? "ব্র্যান্ড ইউনিফর্ম ও আইডি কার্ড" : "Brand Uniform & ID Card"}
@@ -167,7 +149,6 @@ export default function Footer() {
               <li>
                 <Link
                   href="/admin/prices"
-                  onClick={() => activateRole("ADMIN")}
                   className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                 >
                   {lang === "bn" ? "অফিসিয়াল রেট ব্যবস্থাপনা" : "Admin Rate Governance"}
@@ -176,7 +157,6 @@ export default function Footer() {
               <li>
                 <Link
                   href="/admin/dispatch"
-                  onClick={() => activateRole("ADMIN")}
                   className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                 >
                   {lang === "bn" ? "ফ্লিট সাইজিং ও ডিসপ্যাচ" : "Fleet Sizing & Dispatch"}
@@ -206,7 +186,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center space-x-2">
                 <Mail className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                <span>ops@bhangarigo.bd</span>
+                <span>ops@bhangari.shantopaul.com</span>
               </div>
             </div>
 
@@ -236,7 +216,7 @@ export default function Footer() {
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500 dark:text-slate-400">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
             <span className="font-semibold text-slate-700 dark:text-slate-300">
-              © {new Date().getFullYear()} {lang === "bn" ? "ভাঙারিগো সার্কুলার ওয়েস্ট লিঃ" : "BhangariGo Circular Waste Ltd."}
+              © {new Date().getFullYear()} {lang === "bn" ? "ভাঙারি সার্কুলার ওয়েস্ট লিঃ" : "Bhangari Circular Waste Ltd."}
             </span>
             <span className="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
             <span>{lang === "bn" ? "সর্বস্বত্ব সংরক্ষিত" : "All rights reserved"}</span>
@@ -252,7 +232,6 @@ export default function Footer() {
             <span className="text-slate-300 dark:text-slate-700">•</span>
             <Link
               href="/collector/id-card"
-              onClick={() => activateRole("COLLECTOR")}
               className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
             >
               {lang === "bn" ? "নিরাপত্তা নীতিমালা" : "Safety & Uniform Policy"}

@@ -17,7 +17,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "BhangariGo – Circular Scrap Collection & Recycling Platform",
+  metadataBase: new URL("https://bhangari.shantopaul.com"),
+  title: "Bhangari – Circular Scrap Collection & Recycling Platform",
   description: "Doorstep scrap collection with verified collectors, guaranteed published rates, automated fleet sizing, and EPA WARM carbon accounting in Bangladesh.",
 };
 

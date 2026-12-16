@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import AuthGuard from "@/components/AuthGuard";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useAppStore } from "@/lib/store";
 import {
@@ -22,7 +23,7 @@ import {
 
 export default function AdminPriceManagementPage() {
   const { lang } = useTranslation();
-  const { userId } = useAppStore();
+  const { userId, authenticated } = useAppStore();
 
   const [ratesData, setRatesData] = useState<any>(null);
   const [historyData, setHistoryData] = useState<any>(null);
@@ -71,8 +72,9 @@ export default function AdminPriceManagementPage() {
   };
 
   useEffect(() => {
+    if (!authenticated) return;
     fetchData();
-  }, [userId]);
+  }, [userId, authenticated]);
 
   // Handle cell edit
   const handleRateChange = (categoryId: string, grade: "gradeA" | "gradeB" | "gradeC", value: number) => {
@@ -231,10 +233,12 @@ export default function AdminPriceManagementPage() {
 
   if (loading) {
     return (
+      <AuthGuard allowedRoles={["ADMIN"]} titleEn="Admin Rate Governance" titleBn="মূল্য ব্যবস্থাপনা">
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
         <Navbar />
         <div className="p-12 text-center text-xs text-slate-400">মূল্য তালিকা লোড হচ্ছে...</div>
       </div>
+      </AuthGuard>
     );
   }
 
@@ -242,6 +246,7 @@ export default function AdminPriceManagementPage() {
   const draft = ratesData?.draft;
 
   return (
+    <AuthGuard allowedRoles={["ADMIN"]} titleEn="Admin Rate Governance" titleBn="মূল্য ব্যবস্থাপনা">
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
       <Navbar />
 
@@ -593,5 +598,6 @@ export default function AdminPriceManagementPage() {
         )}
       </main>
     </div>
+    </AuthGuard>
   );
 }

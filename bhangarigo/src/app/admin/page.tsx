@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import AuthGuard from "@/components/AuthGuard";
 import ImpactCounter from "@/components/ImpactCounter";
 import StatusBadge from "@/components/StatusBadge";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -22,37 +23,39 @@ import {
 
 export default function AdminDashboardPage() {
   const { lang } = useTranslation();
-  const { userId } = useAppStore();
+  const { userId, authenticated } = useAppStore();
 
   const [dashData, setDashData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/admin/dashboard", {
-      headers: { "x-user-id": userId },
-    })
+    if (!authenticated) return;
+    fetch("/api/admin/dashboard")
       .then((res) => res.json())
       .then((data) => {
         setDashData(data);
         setLoading(false);
       })
       .catch(() => setLoading(false));
-  }, [userId]);
+  }, [userId, authenticated]);
 
   if (loading) {
     return (
+      <AuthGuard allowedRoles={["ADMIN"]} titleEn="Admin Dashboard" titleBn="অ্যাডমিন ড্যাশবোর্ড">
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
         <Navbar />
         <div className="p-12 text-center text-xs text-slate-400">
           {lang === "bn" ? "ড্যাশবোর্ড লোড হচ্ছে..." : "Loading admin dashboard..."}
         </div>
       </div>
+      </AuthGuard>
     );
   }
 
   const metrics = dashData?.metrics || {};
 
   return (
+    <AuthGuard allowedRoles={["ADMIN"]} titleEn="Admin Dashboard" titleBn="অ্যাডমিন ড্যাশবোর্ড">
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
       <Navbar />
 
@@ -64,7 +67,7 @@ export default function AdminDashboardPage() {
               {lang === "bn" ? "অফিসিয়াল কোম্পানি অ্যাডমিন প্যানেল" : "Official Company Admin Panel"}
             </span>
             <h1 className="text-xl sm:text-2xl font-bold mt-1 text-white">
-              {lang === "bn" ? "ভাঙারিগো অপারেশনাল ও ফ্লিট ড্যাশবোর্ড" : "BhangariGo Operations & Fleet Control"}
+              {lang === "bn" ? "ভাঙারি অপারেশনাল ও ফ্লিট ড্যাশবোর্ড" : "Bhangari Operations & Fleet Control"}
             </h1>
             <p className="text-xs text-blue-100 mt-0.5">
               {lang === "bn" ? "চাহিদা, ফ্লিট ডিসপ্যাচ, মূল্য নিয়ন্ত্রণ ও সার্কুলার কার্বন হিসাব" : "Realtime Demand, Fleet Dispatch, Pricing Governance & Carbon Accounting"}
@@ -208,5 +211,6 @@ export default function AdminDashboardPage() {
         </div>
       </main>
     </div>
+    </AuthGuard>
   );
 }

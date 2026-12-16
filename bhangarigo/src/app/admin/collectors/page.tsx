@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
+import AuthGuard from "@/components/AuthGuard";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useAppStore } from "@/lib/store";
 import { UNIFORM_COLORS, getUniformMeta, deriveUniformCode } from "@/lib/uniform";
@@ -19,7 +20,7 @@ import {
 
 export default function AdminCollectorsPage() {
   const { lang } = useTranslation();
-  const { userId } = useAppStore();
+  const { userId, authenticated } = useAppStore();
 
   const [collectors, setCollectors] = useState<any[]>([]);
   const [vehicles, setVehicles] = useState<any[]>([]);
@@ -58,8 +59,9 @@ export default function AdminCollectorsPage() {
   };
 
   useEffect(() => {
+    if (!authenticated) return;
     fetchCollectors();
-  }, [userId]);
+  }, [userId, authenticated]);
 
   const handleCreateCollector = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -128,16 +130,19 @@ export default function AdminCollectorsPage() {
 
   if (loading) {
     return (
+      <AuthGuard allowedRoles={["ADMIN"]} titleEn="Collector Management" titleBn="সংগ্রাহক ব্যবস্থাপনা">
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
         <Navbar />
         <div className="p-12 text-center text-xs text-slate-400">
           {lang === "bn" ? "লোড হচ্ছে..." : "Loading collectors..."}
         </div>
       </div>
+      </AuthGuard>
     );
   }
 
   return (
+    <AuthGuard allowedRoles={["ADMIN"]} titleEn="Collector Management" titleBn="সংগ্রাহক ব্যবস্থাপনা">
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
       <Navbar />
 
@@ -354,5 +359,6 @@ export default function AdminCollectorsPage() {
         </div>
       </main>
     </div>
+    </AuthGuard>
   );
 }

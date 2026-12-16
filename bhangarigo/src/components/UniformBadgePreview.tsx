@@ -71,7 +71,7 @@ export default function UniformBadgePreview({
             viewBox="0 0 240 250"
             className={compact ? "w-36 h-38" : "w-48 h-50"}
             role="img"
-            aria-label={`BhangariGo ${meta.nameEn} uniform with unique code ${code}`}
+            aria-label={`Bhangari ${meta.nameEn} uniform with unique code ${code}`}
           >
             <defs>
               <linearGradient id={`vestGrad-${meta.key}-${side}`} x1="0" y1="0" x2="0" y2="1">
@@ -220,7 +220,7 @@ export default function UniformBadgePreview({
                   fontFamily="sans-serif"
                   letterSpacing="1"
                 >
-                  BHANGARIGO
+                  BHANGARI
                 </text>
 
                 {/* Back Oversized Unique Code Plate */}

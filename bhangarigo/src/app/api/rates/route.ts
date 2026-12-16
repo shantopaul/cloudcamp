@@ -6,38 +6,43 @@ import { RateStatus } from "@prisma/client";
 /**
  * GET /api/rates
  * Returns current published rate version with all category items and market reference comparison.
- * Public to all authenticated and visiting users.
+ * Public for published rates; draft rates are returned only for authenticated ADMIN users.
  */
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
-    const publishedVersion = await prisma.rateVersion.findFirst({
-      where: { status: RateStatus.PUBLISHED },
-      orderBy: { version: "desc" },
-      include: {
-        items: {
-          include: {
-            category: true,
+    const user = await getCurrentUser(req);
+    const isAdmin = user?.role === "ADMIN";
+
+    const [publishedVersion, draftVersion] = await Promise.all([
+      prisma.rateVersion.findFirst({
+        where: { status: RateStatus.PUBLISHED },
+        orderBy: { version: "desc" },
+        include: {
+          items: {
+            include: {
+              category: true,
+            },
           },
         },
-      },
-    });
+      }),
+      isAdmin
+        ? prisma.rateVersion.findFirst({
+            where: { status: RateStatus.DRAFT },
+            orderBy: { version: "desc" },
+            include: {
+              items: {
+                include: {
+                  category: true,
+                },
+              },
+            },
+          })
+        : Promise.resolve(null),
+    ]);
 
     if (!publishedVersion) {
       return NextResponse.json({ error: "No published rate version found" }, { status: 404 });
     }
-
-    // Also fetch any draft version if exists
-    const draftVersion = await prisma.rateVersion.findFirst({
-      where: { status: RateStatus.DRAFT },
-      orderBy: { version: "desc" },
-      include: {
-        items: {
-          include: {
-            category: true,
-          },
-        },
-      },
-    });
 
     return NextResponse.json({
       published: publishedVersion,

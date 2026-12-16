@@ -1,4 +1,4 @@
-# BhangariGo (ভাঙারিগো) – Doorstep Scrap Collection Platform for Bangladesh
+# Bhangari (ভাঙারি) – Doorstep Scrap Collection Platform for Bangladesh
 
 > **Hackathon Track**: ClimateSphere AI → **Circular Future** (Circular-Economy & Recycling Optimization)  
 > **Interface**: Bilingual (বাংলা Default / English Toggle), Mobile-First, Full-Stack Next.js 16 + Prisma + SQLite  

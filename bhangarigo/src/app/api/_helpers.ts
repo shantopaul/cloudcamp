@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { Role } from "@prisma/client";
+import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/session";
 
 /**
  * Shared helpers for all API routes.
@@ -8,51 +9,26 @@ import { Role } from "@prisma/client";
 
 // ---------- Auth ----------
 export async function getCurrentUser(req: NextRequest) {
-  const userId = req.headers.get("x-user-id");
+  const token = req.cookies.get(SESSION_COOKIE_NAME)?.value;
+  const session = verifySessionToken(token);
+  if (!session) return null;
 
-  if (userId) {
-    if (userId === "demo-admin-id") {
-      const admin = await prisma.user.findFirst({ where: { role: Role.ADMIN } });
-      if (admin) return admin;
-    }
-    if (userId === "demo-collector-id") {
-      const collector = await prisma.user.findFirst({ where: { role: Role.COLLECTOR } });
-      if (collector) return collector;
-    }
-    if (userId === "demo-household-id" || userId === "demo-household-1") {
-      const hh = await prisma.user.findFirst({ where: { role: Role.HOUSEHOLD } });
-      if (hh) return hh;
-    }
-
-    try {
-      const user = await prisma.user.findUnique({ where: { id: userId } });
-      if (user) return user;
-    } catch {
-      // ignore
-    }
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: session.userId },
+    });
+    return user;
+  } catch {
+    return null;
   }
-
-  // Path-based intelligent fallback for demo convenience
-  const pathname = req.nextUrl?.pathname || "";
-  if (pathname.includes("/admin")) {
-    const admin = await prisma.user.findFirst({ where: { role: Role.ADMIN } });
-    if (admin) return admin;
-  }
-  if (pathname.includes("/collector")) {
-    const collector = await prisma.user.findFirst({ where: { role: Role.COLLECTOR } });
-    if (collector) return collector;
-  }
-
-  // Default fallback for demo: first household user
-  return prisma.user.findFirst({ where: { role: Role.HOUSEHOLD } });
 }
 
-export function unauthorized() {
-  return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+export function unauthorized(message = "Authentication required. Please sign in.") {
+  return NextResponse.json({ error: message }, { status: 401 });
 }
 
-export function forbidden() {
-  return NextResponse.json({ error: "Forbidden – admin only" }, { status: 403 });
+export function forbidden(message = "Forbidden – insufficient permissions") {
+  return NextResponse.json({ error: message }, { status: 403 });
 }
 
 export function notFound(entity = "Resource") {
@@ -65,6 +41,10 @@ export function badRequest(message: string) {
 
 export function ok(data: unknown) {
   return NextResponse.json(data);
+}
+
+export function isRole(user: { role: Role } | null, ...allowed: Role[]): boolean {
+  return Boolean(user && allowed.includes(user.role));
 }
 
 // ---------- Utilities ----------

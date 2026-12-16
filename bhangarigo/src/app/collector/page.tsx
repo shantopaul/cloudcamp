@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import AuthGuard from "@/components/AuthGuard";
 import MapComponent from "@/components/MapComponent";
 import StatusBadge from "@/components/StatusBadge";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -23,22 +24,21 @@ import {
 
 export default function CollectorRoutePage() {
   const { lang } = useTranslation();
-  const { userId } = useAppStore();
+  const { userId, authenticated } = useAppStore();
 
   const [routeData, setRouteData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/collector/route", {
-      headers: { "x-user-id": userId },
-    })
+    if (!authenticated) return;
+    fetch("/api/collector/route")
       .then((res) => res.json())
       .then((data) => {
         setRouteData(data);
         setLoading(false);
       })
       .catch(() => setLoading(false));
-  }, [userId]);
+  }, [userId, authenticated]);
 
   const pickups = routeData?.pickups || [];
   const collector = routeData?.collector;
@@ -58,6 +58,7 @@ export default function CollectorRoutePage() {
   }));
 
   return (
+    <AuthGuard allowedRoles={["COLLECTOR", "ADMIN"]} titleEn="Field Collector Panel" titleBn="মাঠকর্মী প্যানেল">
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
       <Navbar />
 
@@ -231,5 +232,6 @@ export default function CollectorRoutePage() {
         </div>
       </main>
     </div>
+    </AuthGuard>
   );
 }

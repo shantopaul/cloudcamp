@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import AuthGuard from "@/components/AuthGuard";
 import UniformBadgePreview from "@/components/UniformBadgePreview";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useAppStore } from "@/lib/store";
@@ -19,20 +20,19 @@ import {
 
 export default function CollectorIdCardPage() {
   const { lang } = useTranslation();
-  const { userId } = useAppStore();
+  const { userId, authenticated } = useAppStore();
 
   const [collector, setCollector] = useState<any>(null);
 
   useEffect(() => {
-    fetch("/api/collector/route", {
-      headers: { "x-user-id": userId },
-    })
+    if (!authenticated) return;
+    fetch("/api/collector/route")
       .then((res) => res.json())
       .then((data) => {
         if (data.collector) setCollector(data.collector);
       })
       .catch(() => {});
-  }, [userId]);
+  }, [userId, authenticated]);
 
   const handlePrint = () => {
     if (typeof window !== "undefined") window.print();
@@ -48,9 +48,10 @@ export default function CollectorIdCardPage() {
   const verifyUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}/verify/${uniformCode}`
-      : `https://bhangarigo.com/verify/${uniformCode}`;
+      : `https://bhangari.shantopaul.com/verify/${uniformCode}`;
 
   return (
+    <AuthGuard allowedRoles={["COLLECTOR", "ADMIN"]} titleEn="Collector Uniform & ID" titleBn="সংগ্রাহক ইউনিফর্ম ও আইডি">
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
       <Navbar />
 
@@ -100,7 +101,7 @@ export default function CollectorIdCardPage() {
               </div>
               <div>
                 <span className="font-black text-sm tracking-tight text-white block">
-                  {lang === "bn" ? "ভাঙারিগো" : "BhangariGo"}
+                  {lang === "bn" ? "ভাঙারি" : "Bhangari"}
                 </span>
                 <span className="text-[9px] text-white/85 uppercase tracking-wider block -mt-0.5">
                   Circular Waste Ltd.
@@ -261,5 +262,6 @@ export default function CollectorIdCardPage() {
         </div>
       </main>
     </div>
+    </AuthGuard>
   );
 }

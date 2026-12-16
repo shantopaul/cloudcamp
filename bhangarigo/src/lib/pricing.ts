@@ -1,4 +1,4 @@
-// BhangariGo - Core Pricing Logic (Plain deterministic math, never from an LLM)
+// Bhangari - Core Pricing Logic (Plain deterministic math, never from an LLM)
 
 export const QUALITY_MULTIPLIERS = {
   A: 1.0,  // Clean & Dry (পরিষ্কার ও শুকনো)

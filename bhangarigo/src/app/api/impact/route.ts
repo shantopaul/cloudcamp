@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getCurrentUser } from "@/app/api/_helpers";
+import { getCurrentUser, unauthorized } from "@/app/api/_helpers";
 import { PickupStatus } from "@prisma/client";
 
 /**
  * GET /api/impact
- * Accepts ?scope=personal or ?scope=global
+ * Accepts ?scope=personal (requires auth) or ?scope=global (public)
  * Computes: total kg, pickups, households, donated kg, and approximate CO2e saved using EPA WARM factors.
  */
 export async function GET(req: NextRequest) {
@@ -15,15 +15,7 @@ export async function GET(req: NextRequest) {
 
     if (scope === "personal") {
       const user = await getCurrentUser(req);
-      if (!user) {
-        return NextResponse.json({
-          totalKg: 0,
-          totalPickups: 0,
-          totalDonatedKg: 0,
-          co2eSavedKg: 0,
-          totalEarnings: 0,
-        });
-      }
+      if (!user) return unauthorized();
 
       const userPickups = await prisma.pickupRequest.findMany({
         where: {
@@ -62,14 +54,15 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    // Global scope
-    const impact = await prisma.impactSummary.findFirst({
-      orderBy: { date: "desc" },
-    });
-
-    const categories = await prisma.scrapCategory.findMany({
-      where: { isHazardous: false },
-    });
+    // Global scope (public)
+    const [impact, categories] = await Promise.all([
+      prisma.impactSummary.findFirst({
+        orderBy: { date: "desc" },
+      }),
+      prisma.scrapCategory.findMany({
+        where: { isHazardous: false },
+      }),
+    ]);
 
     return NextResponse.json({
       totalKg: impact?.totalKg || 1420.5,

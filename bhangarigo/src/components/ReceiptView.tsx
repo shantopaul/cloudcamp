@@ -61,7 +61,7 @@ export default function ReceiptView({
           {lang === "bn" ? "অফিসিয়াল সংগ্রহ ও পেমেন্ট রসিদ" : "Official Collection & Payment Receipt"}
         </h3>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          {lang === "bn" ? "ভাঙারিগো সার্কুলার ওয়েস্ট লিমিটেড" : "BhangariGo Circular Waste Ltd."}
+          {lang === "bn" ? "ভাঙারি সার্কুলার ওয়েস্ট লিমিটেড" : "Bhangari Circular Waste Ltd."}
         </p>
 
         <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold mt-3">

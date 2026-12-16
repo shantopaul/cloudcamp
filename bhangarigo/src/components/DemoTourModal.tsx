@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "@/hooks/useTranslation";
-import { useAppStore } from "@/lib/store";
+import { demoSignIn } from "@/lib/auth-client";
 import {
   Sparkles,
   X,
@@ -25,9 +25,9 @@ interface DemoTourModalProps {
 
 export default function DemoTourModal({ isOpen, onClose }: DemoTourModalProps) {
   const { lang } = useTranslation();
-  const { setRole } = useAppStore();
   const router = useRouter();
   const [currentStep, setCurrentStep] = useState(0);
+  const [navigating, setNavigating] = useState(false);
 
   if (!isOpen) return null;
 
@@ -142,10 +142,15 @@ export default function DemoTourModal({ isOpen, onClose }: DemoTourModalProps) {
   const current = steps[currentStep];
   const Icon = current.icon;
 
-  const handleGoToStep = () => {
-    setRole(current.role);
-    router.push(current.route);
-    onClose();
+  const handleGoToStep = async () => {
+    setNavigating(true);
+    try {
+      await demoSignIn(current.role);
+      router.push(current.route);
+      onClose();
+    } finally {
+      setNavigating(false);
+    }
   };
 
   return (
@@ -224,9 +229,10 @@ export default function DemoTourModal({ isOpen, onClose }: DemoTourModalProps) {
           <div className="flex items-center space-x-2">
             <button
               onClick={handleGoToStep}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm flex items-center space-x-1.5 transition-all"
+              disabled={navigating}
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm flex items-center space-x-1.5 transition-all disabled:opacity-60"
             >
-              <span>{lang === "bn" ? "এই ধাপে যান" : "Go to Screen"}</span>
+              <span>{navigating ? "..." : lang === "bn" ? "এই ধাপে যান" : "Go to Screen"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
 

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import AuthGuard from "@/components/AuthGuard";
 import ImpactCounter from "@/components/ImpactCounter";
 import StatusBadge from "@/components/StatusBadge";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -21,34 +22,32 @@ import {
 
 export default function HouseholdDashboard() {
   const { lang } = useTranslation();
-  const { userId } = useAppStore();
+  const { userId, authenticated, user } = useAppStore();
 
   const [pickups, setPickups] = useState<any[]>([]);
   const [personalImpact, setPersonalImpact] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!authenticated) return;
     // Fetch personal impact
-    fetch("/api/impact?scope=personal", {
-      headers: { "x-user-id": userId },
-    })
+    fetch("/api/impact?scope=personal")
       .then((res) => res.json())
       .then((data) => setPersonalImpact(data))
       .catch(() => {});
 
     // Fetch user pickups
-    fetch("/api/pickups", {
-      headers: { "x-user-id": userId },
-    })
+    fetch("/api/pickups")
       .then((res) => res.json())
       .then((data) => {
         setPickups(data.pickups || []);
         setLoading(false);
       })
       .catch(() => setLoading(false));
-  }, [userId]);
+  }, [userId, authenticated]);
 
   return (
+    <AuthGuard allowedRoles={["HOUSEHOLD", "ADMIN"]} titleEn="Household Portal" titleBn="গৃহস্থ প্যানেল">
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
       <Navbar />
 
@@ -60,7 +59,7 @@ export default function HouseholdDashboard() {
               {lang === "bn" ? "গৃহস্থ ড্যাশবোর্ড" : "Household Dashboard"}
             </span>
             <h1 className="text-xl sm:text-2xl font-bold mt-1 text-white">
-              {lang === "bn" ? "স্বাগতম, সাদিয়া বেগম!" : "Welcome back, Sadia Begum!"}
+              {lang === "bn" ? `স্বাগতম, ${user?.name || "সাদিয়া বেগম"}!` : `Welcome back, ${user?.name || "Household User"}!`}
             </h1>
             <p className="text-xs text-emerald-100 mt-0.5 flex items-center space-x-1">
               <MapPin className="w-3.5 h-3.5" />
@@ -223,5 +222,6 @@ export default function HouseholdDashboard() {
         </div>
       </main>
     </div>
+    </AuthGuard>
   );
 }

@@ -6,15 +6,33 @@ import { getCurrentUser, unauthorized } from "@/app/api/_helpers";
  * GET /api/buildings - List building groups
  * POST /api/buildings - Create a building group
  */
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
+    const user = await getCurrentUser(req);
+    if (!user) return unauthorized();
+
     const buildings = await prisma.buildingGroup.findMany({
       include: {
-        members: { include: { user: true } },
+        members: {
+          include: {
+            user: {
+              select: { id: true, name: true },
+            },
+          },
+        },
         _count: { select: { pickupRequests: true } },
       },
     });
-    return NextResponse.json(buildings);
+
+    const sanitized = buildings.map((b) => {
+      const isMember = b.members.some((m) => m.userId === user.id);
+      return {
+        ...b,
+        joinCode: isMember || user.role === "ADMIN" ? b.joinCode : null,
+      };
+    });
+
+    return NextResponse.json(sanitized);
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 500 });
   }

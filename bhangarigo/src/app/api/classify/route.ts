@@ -95,7 +95,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Call Gemini 1.5 / 2.0 API with structured JSON output schema
-    const prompt = `You are BhangariGo's waste inspection vision assistant in Bangladesh.
+    const prompt = `You are Bhangari's waste inspection vision assistant in Bangladesh.
 Analyze the image of recyclable scrap items.
 CRITICAL RULES:
 - Identify category, condition grade (A: clean/dry, B: average, C: dirty/wet/damaged), and hazardous items.

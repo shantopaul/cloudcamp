@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import AuthGuard from "@/components/AuthGuard";
 import StatusBadge from "@/components/StatusBadge";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useAppStore } from "@/lib/store";
@@ -10,23 +11,23 @@ import { Clock, PlusCircle, ArrowRight, Calendar, Package } from "lucide-react";
 
 export default function BookingsListPage() {
   const { lang } = useTranslation();
-  const { userId } = useAppStore();
+  const { userId, authenticated } = useAppStore();
   const [pickups, setPickups] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/pickups", {
-      headers: { "x-user-id": userId },
-    })
+    if (!authenticated) return;
+    fetch("/api/pickups")
       .then((res) => res.json())
       .then((data) => {
         setPickups(data.pickups || []);
         setLoading(false);
       })
       .catch(() => setLoading(false));
-  }, [userId]);
+  }, [userId, authenticated]);
 
   return (
+    <AuthGuard allowedRoles={["HOUSEHOLD", "ADMIN"]} titleEn="My Pickup Bookings" titleBn="আমার বুকিং">
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
       <Navbar />
 
@@ -128,5 +129,6 @@ export default function BookingsListPage() {
         )}
       </main>
     </div>
+    </AuthGuard>
   );
 }

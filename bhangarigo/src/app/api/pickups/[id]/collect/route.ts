@@ -55,9 +55,10 @@ export async function POST(req: NextRequest, ctx: RouteContext) {
     }
   }
 
-  // Update each item with final weights and compute amounts
+  // Compute totals and batch DB writes in one atomic transaction
   let totalFinalAmount = 0;
   let totalFinalKg = 0;
+  const itemUpdates: Array<{ id: string; finalKg: number; finalRate: number; finalAmount: number }> = [];
 
   for (const submittedItem of items as { pickupItemId: string; finalKg: number }[]) {
     const dbItem = pickup.items.find((i) => i.id === submittedItem.pickupItemId);
@@ -76,28 +77,40 @@ export async function POST(req: NextRequest, ctx: RouteContext) {
     totalFinalAmount += finalAmount;
     totalFinalKg += submittedItem.finalKg;
 
-    await prisma.pickupItem.update({
-      where: { id: submittedItem.pickupItemId },
-      data: {
-        finalKg: submittedItem.finalKg,
-        finalRate,
-        finalAmount,
-      },
+    itemUpdates.push({
+      id: submittedItem.pickupItemId,
+      finalKg: submittedItem.finalKg,
+      finalRate,
+      finalAmount,
     });
   }
 
-  // Update pickup status
-  const updated = await prisma.pickupRequest.update({
-    where: { id },
-    data: {
-      status: "COLLECTED",
-      codeVerified: true,
-      collectorId: pickup.collectorId || collector.id,
-      collectedAt: new Date(),
-      finalAmount: totalFinalAmount,
-      estimatedKg: totalFinalKg,
-    },
-    include: { items: { include: { category: true } } },
+  const updated = await prisma.$transaction(async (tx) => {
+    await Promise.all(
+      itemUpdates.map((iu) =>
+        tx.pickupItem.update({
+          where: { id: iu.id },
+          data: {
+            finalKg: iu.finalKg,
+            finalRate: iu.finalRate,
+            finalAmount: iu.finalAmount,
+          },
+        })
+      )
+    );
+
+    return tx.pickupRequest.update({
+      where: { id },
+      data: {
+        status: "COLLECTED",
+        codeVerified: true,
+        collectorId: pickup.collectorId || collector.id,
+        collectedAt: new Date(),
+        finalAmount: totalFinalAmount,
+        estimatedKg: totalFinalKg,
+      },
+      include: { items: { include: { category: true } } },
+    });
   });
 
   return ok({ pickup: updated, totalFinalAmount, totalFinalKg });

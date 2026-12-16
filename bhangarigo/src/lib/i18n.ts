@@ -1,11 +1,11 @@
-// BhangariGo Bilingual Translations (Bangla + English)
+// Bhangari Bilingual Translations (Bangla + English)
 export type Lang = 'bn' | 'en';
 
 export const translations = {
   // ─── APP NAME & BRANDING ─────────────────────
-  appName: { bn: 'ভাঙারিগো', en: 'BhangariGo' },
+  appName: { bn: 'ভাঙারি', en: 'Bhangari' },
   appTagline: { bn: 'দোরগোড়ায় ভাঙারি সংগ্রহ', en: 'Doorstep Scrap Collection' },
-  heroTitle: { bn: 'ভাঙারিগো – দোরগোড়ায় ভাঙারি সংগ্রহ', en: 'BhangariGo – Doorstep Scrap Collection' },
+  heroTitle: { bn: 'ভাঙারি – দোরগোড়ায় ভাঙারি সংগ্রহ', en: 'Bhangari – Doorstep Scrap Collection' },
 
   // ─── NAVIGATION ──────────────────────────────
   home: { bn: 'হোম', en: 'Home' },

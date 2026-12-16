@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
+import AuthGuard from "@/components/AuthGuard";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useAppStore } from "@/lib/store";
 import {
@@ -16,37 +17,39 @@ import {
 
 export default function CollectorSummaryPage() {
   const { lang } = useTranslation();
-  const { userId } = useAppStore();
+  const { userId, authenticated } = useAppStore();
 
   const [summaryData, setSummaryData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/collector/summary", {
-      headers: { "x-user-id": userId },
-    })
+    if (!authenticated) return;
+    fetch("/api/collector/summary")
       .then((res) => res.json())
       .then((data) => {
         setSummaryData(data);
         setLoading(false);
       })
       .catch(() => setLoading(false));
-  }, [userId]);
+  }, [userId, authenticated]);
 
   if (loading) {
     return (
+      <AuthGuard allowedRoles={["COLLECTOR", "ADMIN"]} titleEn="Collector Summary" titleBn="দৈনিক হিসাব">
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
         <Navbar />
         <div className="p-12 text-center text-xs text-slate-400">
           {lang === "bn" ? "লোড হচ্ছে..." : "Loading summary..."}
         </div>
       </div>
+      </AuthGuard>
     );
   }
 
   const totals = summaryData?.categoryTotals || [];
 
   return (
+    <AuthGuard allowedRoles={["COLLECTOR", "ADMIN"]} titleEn="Collector Summary" titleBn="দৈনিক হিসাব">
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
       <Navbar />
 
@@ -129,5 +132,6 @@ export default function CollectorSummaryPage() {
         </div>
       </main>
     </div>
+    </AuthGuard>
   );
 }

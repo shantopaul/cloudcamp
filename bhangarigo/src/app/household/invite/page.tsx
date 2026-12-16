@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
+import AuthGuard from "@/components/AuthGuard";
 import { useTranslation } from "@/hooks/useTranslation";
 import { QRCodeSVG } from "qrcode.react";
 import {
@@ -22,7 +23,7 @@ export default function NeighborInvitePage() {
 
   const inviteLink = typeof window !== "undefined"
     ? `${window.location.origin}/household/new-pickup?zone=dhanmondi&ref=neighbor`
-    : "https://bhangarigo.com/household/new-pickup?zone=dhanmondi";
+    : "https://bhangari.shantopaul.com/household/new-pickup?zone=dhanmondi";
 
   const handleCopy = () => {
     navigator.clipboard.writeText(inviteLink);
@@ -31,6 +32,7 @@ export default function NeighborInvitePage() {
   };
 
   return (
+    <AuthGuard allowedRoles={["HOUSEHOLD", "ADMIN"]} titleEn="Neighbor Bundling" titleBn="প্রতিবেশী বান্ডিলিং">
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
       <Navbar />
 
@@ -114,5 +116,6 @@ export default function NeighborInvitePage() {
         </div>
       </main>
     </div>
+    </AuthGuard>
   );
 }

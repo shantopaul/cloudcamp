@@ -46,7 +46,7 @@ export default function CollectorCard({
           className="w-14 h-14 rounded-full object-cover border-2 border-emerald-500 shadow-sm"
         />
         {verified && (
-          <div className="absolute -bottom-1 -right-1 bg-emerald-600 text-white rounded-full p-0.5 shadow-sm" title="Verified by BhangariGo">
+          <div className="absolute -bottom-1 -right-1 bg-emerald-600 text-white rounded-full p-0.5 shadow-sm" title="Verified by Bhangari">
             <ShieldCheck className="w-4 h-4" />
           </div>
         )}

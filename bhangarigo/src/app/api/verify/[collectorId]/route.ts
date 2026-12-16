@@ -64,11 +64,11 @@ export async function GET(
         joinedDate: collector.createdAt.toISOString().slice(0, 10),
         vehicleTypeEn: collector.vehicle?.nameEn || "Assigned by Fleet",
         vehicleTypeBn: collector.vehicle?.nameBn || "কোম্পানি যানবাহন",
-        companyNameEn: "BhangariGo Circular Waste Ltd. (DEMO)",
-        companyNameBn: "ভাঙারিগো সার্কুলার ওয়েস্ট লিঃ (ডেমো)",
+        companyNameEn: "Bhangari Circular Waste Ltd. (DEMO)",
+        companyNameBn: "ভাঙারি সার্কুলার ওয়েস্ট লিঃ (ডেমো)",
       },
-      trustNoticeEn: "This collector is an authenticated employee of BhangariGo. Digital scale weighing is mandatory at your doorstep.",
-      trustNoticeBn: "এই সংগ্রাহক ভাঙারিগো-র একজন সনদপ্রাপ্ত মাঠকর্মী। আপনার দোরগোড়ায় ডিজিটাল স্কেলের মাধ্যমে সরাসরি ওজন নিশ্চিত করা বাধ্যতামূলক।",
+      trustNoticeEn: "This collector is an authenticated employee of Bhangari. Digital scale weighing is mandatory at your doorstep.",
+      trustNoticeBn: "এই সংগ্রাহক ভাঙারি-র একজন সনদপ্রাপ্ত মাঠকর্মী। আপনার দোরগোড়ায় ডিজিটাল স্কেলের মাধ্যমে সরাসরি ওজন নিশ্চিত করা বাধ্যতামূলক।",
     });
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 500 });

@@ -71,7 +71,7 @@ function PublicCollectorVerificationContent() {
             {isValid ? "Official Authenticated Collector" : "ID Revoked or Not Found"}
           </h1>
           <p className="text-xs text-white/90 mt-0.5">
-            BhangariGo Circular Waste Ltd. (DEMO DATA)
+            Bhangari Circular Waste Ltd. (DEMO DATA)
           </p>
         </div>
 
@@ -166,7 +166,7 @@ function PublicCollectorVerificationContent() {
             className="inline-flex items-center space-x-1.5 text-xs font-semibold text-emerald-600 hover:underline"
           >
             <Recycle className="w-4 h-4" />
-            <span>Back to BhangariGo Homepage</span>
+            <span>Back to Bhangari Homepage</span>
           </Link>
         </div>
       </div>

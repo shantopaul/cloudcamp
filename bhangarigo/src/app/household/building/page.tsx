@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
+import AuthGuard from "@/components/AuthGuard";
 import { useTranslation } from "@/hooks/useTranslation";
 import {
   Building2,
@@ -45,6 +46,7 @@ export default function BuildingGroupPage() {
   };
 
   return (
+    <AuthGuard allowedRoles={["HOUSEHOLD", "ADMIN"]} titleEn="Apartment Building Group" titleBn="বিল্ডিং গ্রুপ">
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
       <Navbar />
 
@@ -176,5 +178,6 @@ export default function BuildingGroupPage() {
         </div>
       </main>
     </div>
+    </AuthGuard>
   );
 }

@@ -1,4 +1,4 @@
-# BhangariGo (ভাঙারিগো) – Doorstep Scrap Collection Platform for Bangladesh
+# Bhangari (ভাঙারি) – Doorstep Scrap Collection Platform for Bangladesh
 
 > **Hackathon Track**: ClimateSphere AI → **Circular Future** (Circular-Economy & Recycling Optimization)  
 > **Interface**: Bilingual (বাংলা / English Toggle), Mobile-First & Desktop Optimized, Full-Stack Next.js 16 + Tailwind CSS v4 + Prisma + SQLite  
@@ -109,7 +109,7 @@ bhangarigo/
 
 ### Setup & Run
 ```bash
-# 1. Navigate to the BhangariGo app directory
+# 1. Navigate to the Bhangari app directory
 cd bhangarigo
 
 # 2. Install dependencies

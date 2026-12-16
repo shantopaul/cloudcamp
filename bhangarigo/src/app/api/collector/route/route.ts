@@ -31,35 +31,34 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: "Collector profile not found" }, { status: 404 });
     }
 
-    // Get today's pickups assigned to this collector
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const pickups = await prisma.pickupRequest.findMany({
-      where: {
-        collectorId: collector.id,
-        status: { in: [PickupStatus.CONFIRMED, PickupStatus.COLLECTOR_EN_ROUTE, PickupStatus.COLLECTED, PickupStatus.PAID] },
-      },
-      include: {
-        user: true,
-        items: {
-          include: { category: true },
+    // Get today's pickups and active dispatch in parallel
+    const [pickups, dispatch] = await Promise.all([
+      prisma.pickupRequest.findMany({
+        where: {
+          collectorId: collector.id,
+          status: { in: [PickupStatus.CONFIRMED, PickupStatus.COLLECTOR_EN_ROUTE, PickupStatus.COLLECTED, PickupStatus.PAID] },
         },
-      },
-      orderBy: { createdAt: "asc" },
-    });
-
-    // Also get active dispatch if present
-    const dispatch = await prisma.dispatch.findFirst({
-      where: {
-        collectorId: collector.id,
-      },
-      orderBy: { createdAt: "desc" },
-      include: {
-        zone: true,
-        vehicle: true,
-      },
-    });
+        include: {
+          user: {
+            select: { id: true, name: true, phone: true },
+          },
+          items: {
+            include: { category: true },
+          },
+        },
+        orderBy: { createdAt: "asc" },
+      }),
+      prisma.dispatch.findFirst({
+        where: {
+          collectorId: collector.id,
+        },
+        orderBy: { createdAt: "desc" },
+        include: {
+          zone: true,
+          vehicle: true,
+        },
+      }),
+    ]);
 
     return NextResponse.json({
       collector,

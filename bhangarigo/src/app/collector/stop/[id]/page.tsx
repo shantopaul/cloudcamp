@@ -4,6 +4,7 @@ import React, { useEffect, useState, Suspense } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import AuthGuard from "@/components/AuthGuard";
 import ReceiptView from "@/components/ReceiptView";
 import StatusBadge from "@/components/StatusBadge";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -434,8 +435,10 @@ function CollectorStopContent() {
 
 export default function CollectorStopPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-xs text-slate-400">লোড হচ্ছে...</div>}>
-      <CollectorStopContent />
-    </Suspense>
+    <AuthGuard allowedRoles={["COLLECTOR", "ADMIN"]} titleEn="Doorstep Weighing" titleBn="দোরগোড়ায় ওজন">
+      <Suspense fallback={<div className="p-12 text-center text-xs text-slate-400">লোড হচ্ছে...</div>}>
+        <CollectorStopContent />
+      </Suspense>
+    </AuthGuard>
   );
 }

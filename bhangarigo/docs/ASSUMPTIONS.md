@@ -1,4 +1,4 @@
-# Assumptions & Configuration – BhangariGo
+# Assumptions & Configuration – Bhangari
 
 > All values below are **demo defaults**. The company admin can change them in the admin panel.
 
@@ -91,4 +91,4 @@ The system selects the smallest vehicle that fits:
 
 ## Disclaimer
 
-> This app provides **estimated price ranges** based on the company's published rate table. Final payment is always based on the collector's digital scale reading and the locked rate version at the time of booking confirmation. BhangariGo does not guarantee any specific price or weight. All CO₂e impact figures are **approximate estimates** and should not be used for carbon credit or regulatory reporting purposes.
+> This app provides **estimated price ranges** based on the company's published rate table. Final payment is always based on the collector's digital scale reading and the locked rate version at the time of booking confirmation. Bhangari does not guarantee any specific price or weight. All CO₂e impact figures are **approximate estimates** and should not be used for carbon credit or regulatory reporting purposes.

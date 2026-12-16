@@ -1,4 +1,4 @@
-# Price Sources – BhangariGo
+# Price Sources – Bhangari
 
 > **Collected**: 2026-11-20  
 > **Method**: Web research from public scrap price listings and news sources in Bangladesh  

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getCurrentUser, unauthorized } from "@/app/api/_helpers";
+import { getCurrentUser, unauthorized, forbidden } from "@/app/api/_helpers";
 import { PickupStatus } from "@prisma/client";
 
 /**
@@ -11,6 +11,7 @@ export async function GET(req: NextRequest) {
   try {
     const user = await getCurrentUser(req);
     if (!user) return unauthorized();
+    if (user.role !== "COLLECTOR" && user.role !== "ADMIN") return forbidden();
 
     let collector = await prisma.collector.findUnique({ where: { userId: user.id } });
     if (!collector && user.role === "ADMIN") {

@@ -4,6 +4,7 @@ import React, { useEffect, useState, Suspense } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import AuthGuard from "@/components/AuthGuard";
 import StatusBadge from "@/components/StatusBadge";
 import ReceiptView from "@/components/ReceiptView";
 import CollectorCard from "@/components/CollectorCard";
@@ -275,8 +276,10 @@ function BookingDetailContent() {
 
 export default function BookingDetailPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-xs text-slate-400">Loading booking...</div>}>
-      <BookingDetailContent />
-    </Suspense>
+    <AuthGuard allowedRoles={["HOUSEHOLD", "ADMIN"]} titleEn="Booking & Receipt" titleBn="বুকিং ও রসিদ">
+      <Suspense fallback={<div className="p-12 text-center text-xs text-slate-400">Loading booking...</div>}>
+        <BookingDetailContent />
+      </Suspense>
+    </AuthGuard>
   );
 }

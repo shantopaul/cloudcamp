@@ -1,4 +1,4 @@
-// BhangariGo - Vehicle Sizing & Selection Logic
+// Bhangari - Vehicle Sizing & Selection Logic
 
 export interface VehicleType {
   id: string;

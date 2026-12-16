@@ -5,7 +5,7 @@ import * as path from "path";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("🌱 Starting BhangariGo database seed...");
+  console.log("🌱 Starting Bhangari database seed...");
 
   // Clean existing data in reverse order of foreign keys
   await prisma.rating.deleteMany();
@@ -754,7 +754,7 @@ async function main() {
     },
   });
 
-  console.log("✅ BhangariGo database seed completed successfully!");
+  console.log("✅ Bhangari database seed completed successfully!");
   console.log(`- Categories: ${priceSources.categories.length} recyclable, ${priceSources.hazardous_categories.length} hazardous`);
   console.log(`- Rate Versions: 2 (1 published, 1 draft)`);
   console.log(`- Zones: 3 demo zones in Dhaka`);

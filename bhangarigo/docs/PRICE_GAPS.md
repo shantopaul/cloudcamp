@@ -1,4 +1,4 @@
-# Price Gaps – BhangariGo
+# Price Gaps – Bhangari
 
 > Categories where reliable pricing data could not be independently verified from at least 2 credible sources.
 

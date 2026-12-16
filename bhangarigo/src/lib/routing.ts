@@ -1,4 +1,4 @@
-// BhangariGo - Route Planner (Greedy Nearest Neighbor + 2-opt local search + Haversine fallback)
+// Bhangari - Route Planner (Greedy Nearest Neighbor + 2-opt local search + Haversine fallback)
 
 export interface GeoPoint {
   id: string;

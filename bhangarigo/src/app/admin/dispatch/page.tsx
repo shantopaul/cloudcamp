@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
+import AuthGuard from "@/components/AuthGuard";
 import MapComponent from "@/components/MapComponent";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useAppStore } from "@/lib/store";
@@ -20,7 +21,7 @@ import {
 
 export default function AdminDispatchPage() {
   const { lang } = useTranslation();
-  const { userId } = useAppStore();
+  const { userId, authenticated } = useAppStore();
 
   const [dispatchData, setDispatchData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -52,8 +53,9 @@ export default function AdminDispatchPage() {
   };
 
   useEffect(() => {
+    if (!authenticated) return;
     fetchDispatches();
-  }, [userId]);
+  }, [userId, authenticated]);
 
   const handlePlanDispatch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,12 +88,14 @@ export default function AdminDispatchPage() {
 
   if (loading) {
     return (
+      <AuthGuard allowedRoles={["ADMIN"]} titleEn="Fleet Dispatch" titleBn="ফ্লিট ডিসপ্যাচ">
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
         <Navbar />
         <div className="p-12 text-center text-xs text-slate-400">
           {lang === "bn" ? "ডিসপ্যাচ লোড হচ্ছে..." : "Loading dispatch data..."}
         </div>
       </div>
+      </AuthGuard>
     );
   }
 
@@ -101,6 +105,7 @@ export default function AdminDispatchPage() {
   const zones = dispatchData?.zones || [];
 
   return (
+    <AuthGuard allowedRoles={["ADMIN"]} titleEn="Fleet Dispatch" titleBn="ফ্লিট ডিসপ্যাচ">
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
       <Navbar />
 
@@ -298,5 +303,6 @@ export default function AdminDispatchPage() {
         </div>
       </main>
     </div>
+    </AuthGuard>
   );
 }
